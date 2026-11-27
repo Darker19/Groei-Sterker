@@ -96,3 +96,35 @@
   }
 })();
 // ========== End of custom JS ==========
+
+// ========== Uitklapmenu Behandelingen: 1 seconde wachten voor het dichtklapt ==========
+// Het thema sluit het menu direct als de muis eraf gaat. Hier vangen we dat af
+// en sluiten we het menu pas na een korte wachttijd (alleen op computer, niet op mobiel).
+(() => {
+  'use strict';
+  const WACHTTIJD = 1000; // milliseconden
+  const timers = new WeakMap();
+  const isDesktop = () => window.innerWidth > 991;
+  const dropdownVan = (el) => (el && el.closest ? el.closest('section.menu li.nav-item.dropdown') : null);
+
+  document.addEventListener('mouseout', (e) => {
+    if (!isDesktop()) return;
+    const li = dropdownVan(e.target);
+    if (!li) return;
+    e.stopPropagation(); // het thema sluit het menu dan niet meteen
+    if (li.contains(e.relatedTarget)) return; // muis blijft binnen het menu
+    clearTimeout(timers.get(li));
+    timers.set(li, setTimeout(() => li.classList.remove('open'), WACHTTIJD));
+  }, true);
+
+  document.addEventListener('mouseover', (e) => {
+    if (!isDesktop()) return;
+    const li = dropdownVan(e.target);
+    if (!li) return;
+    clearTimeout(timers.get(li));
+    // andere open uitklapmenu's meteen sluiten
+    document.querySelectorAll('section.menu li.nav-item.dropdown.open').forEach((ander) => {
+      if (ander !== li) { clearTimeout(timers.get(ander)); ander.classList.remove('open'); }
+    });
+  }, true);
+})();

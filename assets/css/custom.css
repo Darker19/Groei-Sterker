@@ -1390,3 +1390,14 @@ a:active {
     padding-right: 16px;
   }
 }
+/* Uitklapmenu Behandelingen: onzichtbaar bruggetje over het gat tussen menu-item en menu, zodat het niet dichtklapt */
+@media (min-width: 992px) {
+  #menu01-4a .navbar .dropdown > .dropdown-menu::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -16px;
+    height: 16px;
+  }
+}
