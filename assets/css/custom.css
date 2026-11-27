@@ -1401,3 +1401,14 @@ a:active {
     height: 16px;
   }
 }
+/* Tarieven: twee prijskolommen (2026 links, 2027 rechts) */
+.tarieven-2jaar .col-behandeling { width: 50%; }
+.tarieven-2jaar .col-tarief-oud,
+.tarieven-2jaar .col-tarief { width: 15%; }
+.tarieven-2jaar .col-duur { width: 20%; }
+@media (max-width: 640px) {
+  .tarieven-2jaar .col-behandeling { width: 40%; }
+  .tarieven-2jaar .col-tarief-oud,
+  .tarieven-2jaar .col-tarief,
+  .tarieven-2jaar .col-duur { width: 20%; }
+}
