@@ -1368,13 +1368,25 @@ a:active {
   display: block;
   width: 100%;
 }
-/* Tarieven: zelfde breedte en afstand tot het menu als het blok op de pagina Over */
+/* Tarieven: zelfde afstand tot het menu als het blok op de pagina Over */
 .cid-uThPVKwG6m {
   padding-top: 125px;
 }
+/* Tekstbreedte overal gelijk aan de pagina Scoliose (max. 1200px) */
+.cid-uThPVKwG6m > .container-fluid,
+.cid-uThIt840Ej > .container-fluid,
+.cid-uThQnKByoX > .container,
+.cid-uThV45IL0y > .container,
+#privacy-page .container,
+#terms-page .container {
+  max-width: 1200px;
+}
 @media (min-width: 992px) {
-  .cid-uThPVKwG6m > .container-fluid > .row > .col-lg-6 {
-    padding-left: 24px;
-    padding-right: 24px;
+  .cid-uThQnKByoX > .container > .row,
+  .cid-uThV45IL0y > .container > .row,
+  #privacy-page .container > .row,
+  #terms-page .container > .row {
+    padding-left: 16px;
+    padding-right: 16px;
   }
 }
