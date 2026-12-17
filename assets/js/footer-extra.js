@@ -16,7 +16,7 @@
     "IZZ",
     "Univé",
     "IZA",
-    "Zekur",
+    "ONVZ",
     "United Consumers",
     "Achmea",
     "Zilveren Kruis",
