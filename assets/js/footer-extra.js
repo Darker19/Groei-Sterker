@@ -6,6 +6,17 @@
   // Config
   // ============================
   const OPENING_TABLE_IDS = ["openingstijden", "openingstijdencontact"];
+
+  // Tijdelijke sluiting: tot (niet tot en met) deze datum staat er een melding
+  // in plaats van de openingstijden. Daarna verschijnen de gewone tijden vanzelf.
+  // Weghalen of aanpassen voor een volgende vakantie.
+  const SLUITING = {
+    tot: "2027-01-04",
+    titel: "Gesloten tijdens de kerstvakantie",
+    tekst: "Vanaf maandag 4 januari ben ik er weer.",
+    // vervangt de zin onder Openingstijden op de contactpagina (id openingstijden-uitleg)
+    uitleg: "Ik werk uitsluitend op afspraak. Berichten en mails beantwoord ik vanaf maandag 4 januari."
+  };
   const DAGEN = ["Zondag", "Maandag", "Dinsdag", "Woensdag", "Donderdag", "Vrijdag", "Zaterdag"];
   const iconUrl = new URL("assets/images/Vlinder_flap_recolored.gif", document.baseURI).href;
 
@@ -49,6 +60,43 @@
 
   function raf(fn) {
     requestAnimationFrame(() => requestAnimationFrame(fn));
+  }
+
+  // ============================
+  // 0) Tijdelijke sluiting
+  // ============================
+  function vandaagNL() {
+    // Datum in Nederland als JJJJ-MM-DD, los van de tijdzone van de bezoeker
+    try {
+      const d = {};
+      new Intl.DateTimeFormat("en-GB", { timeZone: "Europe/Amsterdam", year: "numeric", month: "2-digit", day: "2-digit" })
+        .formatToParts(new Date()).forEach((x) => { d[x.type] = x.value; });
+      if (d.year && d.month && d.day) return d.year + "-" + d.month + "-" + d.day;
+    } catch (e) { /* val terug op de lokale datum */ }
+    const n = new Date();
+    return n.getFullYear() + "-" + String(n.getMonth() + 1).padStart(2, "0") + "-" + String(n.getDate()).padStart(2, "0");
+  }
+
+  function toonSluiting() {
+    if (!SLUITING || vandaagNL() >= SLUITING.tot) return false;
+    const uitleg = document.getElementById("openingstijden-uitleg");
+    if (uitleg && SLUITING.uitleg) uitleg.textContent = SLUITING.uitleg;
+    OPENING_TABLE_IDS.forEach((id) => {
+      const t = document.getElementById(id);
+      if (!t || t.dataset.sluiting) return;
+      t.dataset.sluiting = "1";
+      t.style.display = "none";
+      const m = document.createElement("div");
+      m.className = "sluiting-melding";
+      if (id === "openingstijdencontact") m.classList.add("sluiting-groot", "mbr-fonts-style", "display-7");
+      const h = document.createElement("strong");
+      h.textContent = SLUITING.titel;
+      const p = document.createElement("span");
+      p.textContent = SLUITING.tekst;
+      m.append(h, p);
+      t.parentNode.insertBefore(m, t);
+    });
+    return true;
   }
 
   // ============================
@@ -191,7 +239,11 @@
   // Run on footer:loaded + fallback
   // ============================
   function runAll() {
-    try { highlightOpeningTimes(); } catch (e) { console.warn("[openingstijden] failed:", e); }
+    let gesloten = false;
+    try { gesloten = toonSluiting(); } catch (e) { console.warn("[sluiting] failed:", e); }
+    if (!gesloten) {
+      try { highlightOpeningTimes(); } catch (e) { console.warn("[openingstijden] failed:", e); }
+    }
     try { initTextScrolls(); } catch (e) { console.warn("[text-scroll] failed:", e); }
   }
 

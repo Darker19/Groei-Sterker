@@ -1412,3 +1412,26 @@ a:active {
   .tarieven-2jaar .col-tarief,
   .tarieven-2jaar .col-duur { width: 20%; }
 }
+
+/* ========== Tijdelijke sluiting (footer-extra.js, SLUITING) ========== */
+.sluiting-melding {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  color: #454545;
+  font-size: 1rem;
+  line-height: 1.4;
+  padding: 6px 0;
+}
+.sluiting-groot {
+  font-size: 1.15rem;
+  padding: 12px 0 4px;
+}
+.sluiting-melding strong,
+.sluiting-melding span {
+  line-height: 1.4 !important;
+}
+.sluiting-melding strong {
+  font-weight: 700;
+  color: #000;
+}
